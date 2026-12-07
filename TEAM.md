@@ -4,9 +4,8 @@ Tên nhóm: EmAnhJack · Lớp: L3B · Repo: https://github.com/pqhuy454/K5-L3B-
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Phạm Quốc Huy (trưởng nhóm) | 2A202603897 | [điền] | [có / chưa] |
-| 2 | Trần Bảo Long | 2A202604012 | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Phạm Quốc Huy (trưởng nhóm) | 2A202603897 | Setup, mask audit (CP1), train (CP2), so sánh (CP3), REPORT §1–§3, §5 | có |
+| 2 | Trần Bảo Long | 2A202604012 | Export GGUF (CP4), REPORT §4, bonus | có |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
