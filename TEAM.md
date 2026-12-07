@@ -1,11 +1,11 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: EmAnhJack · Lớp: L3B · Repo: https://github.com/pqhuy454/K5-L3B-Track3-Day21-EmAnhJack-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Phạm Quốc Huy (trưởng nhóm) | 2A202603897 | [điền] | [có / chưa] |
+| 2 | Trần Bảo Long | 2A202604012 | [điền] | [có / chưa] |
 | 3 | [điền] | [điền] | [điền] | [có / chưa] |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
