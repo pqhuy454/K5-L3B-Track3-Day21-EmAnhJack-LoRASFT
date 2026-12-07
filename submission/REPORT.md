@@ -1,9 +1,9 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: EmAnhJack (Phạm Quốc Huy, Trần Bảo Long) · Máy: Colab T4 (GPU) · Adapter: live do nhóm train
+Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-EmAnhJack-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter / GGUF: https://drive.google.com/file/d/15J3siJvy1v_FQ654s75Uiz5HdZGW9MxL/view?usp=drive_link · Công cụ AI đã dùng: Antigravity / Gemini (hỗ trợ đọc code, kiểm tra lỗi và chuẩn bị notebook Colab; mọi số liệu chạy live từ `results/`)
 
 ## 1 · Mask audit
 Chỉ quyết định cuối của dòng (`<tool_call>…</tool_call><|im_end|>`) được tính loss: 37/1194 token ở dòng mẫu, 3.1% token toàn bộ tập train (34,400/1,118,648). System prompt, câu hỏi người dùng và mọi tool result nằm trong phần context bị loại khỏi loss, vì tool result là lời của thế giới chứ không phải quyết định của model; train lên nó sẽ dạy model tự bịa observation (mode `everything` tính loss cả tool result, 100% token). Script kiểm tra prompt lúc inference là prefix của text lúc train, nên model học đúng trên cái nó sẽ thấy khi chạy thật.
@@ -25,10 +25,12 @@ Kết luận: Trên contract tool-call, adapter thắng rõ prompt mạnh nhất
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF · cùng 30 dev tasks) | — | 1.00 |
+| `n21-f16.gguf` | 1198.2 | 1.00 |
+| `n21-Q8_0.gguf` | 639.4 | 1.00 |
+| `n21-Q4_K_M.gguf` | 396.7 | 0.93 |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Chat template được lưu sẵn trong file GGUF (`template_in_gguf: true`) và chạy lại trên cùng 30 dev tasks (`same_task_ids: true`, `format = 1.00` ở cả 3 bản). Bản `n21-f16.gguf` (1,198.2 MB) và `n21-Q8_0.gguf` (639.4 MB) giữ nguyên `pass^k = 1.00`, không mất điểm so với trước export; bản lượng tử hoá 4-bit `n21-Q4_K_M.gguf` (396.7 MB, giảm ~3× dung lượng) giảm nhẹ từ `1.00` xuống `0.93` (`pass^1 = 0.97`, lỗi rải rác ở 2/30 task `A-0084` và `A-0186` do chọn sai loại xe `truck` thay vì `van` hoặc không đổi xe).
 
 ## 5 · Điều chúng tôi chưa chắc
 - **Cỡ mẫu nhỏ:** 60 dev task mỗi contract, k = 3. Một task chênh lệch bằng khoảng 0.017 pass^k, nên khác biệt regression SQL (−0.03) nằm trong nhiễu; chúng tôi không có khoảng tin cậy.
