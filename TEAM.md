@@ -16,7 +16,7 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 ## PhamQuocHuy-2A202603897
 
 - Checkpoint đã làm: CP1, CP2, CP3
-- Đã làm gì: Dựng môi trường Colab T4, chạy mask audit và viết nhận xét, train adapter LoRA (r=16, α=32, all-linear, 1 epoch, 1,040 row) rồi chạy so sánh base và adapted trên 60 dev task với k=3. Điền REPORT §1–§3 và §5, và viết TASK.md.
+- Đã làm gì: Dựng môi trường Colab T4, chạy mask audit và viết nhận xét, train adapter LoRA (r=16, α=32, all-linear, 1 epoch, 1,040 row) rồi chạy so sánh base và adapted trên 60 dev task với k=3. Điền REPORT §1–§3 và §5.
 - Đóng góp: 60%
 
 ## TranBaoLong-2A202604012
