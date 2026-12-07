@@ -3,7 +3,7 @@
 Nhóm: EmAnhJack (Phạm Quốc Huy, Trần Bảo Long) · Máy: Colab T4 (GPU) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-EmAnhJack-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: https://drive.google.com/file/d/15J3siJvy1v_FQ654s75Uiz5HdZGW9MxL/view?usp=drive_link · Công cụ AI đã dùng: Antigravity / Gemini (hỗ trợ đọc code, kiểm tra lỗi và chuẩn bị notebook Colab; mọi số liệu chạy live từ `results/`)
+Link adapter / GGUF: https://drive.google.com/drive/folders/1TImEjlUbJk-0DL0hmRCkWPOo9uDebKE3?usp=sharing · Công cụ AI đã dùng: Claude Code, Antigravity / Gemini (hỗ trợ đọc code, kiểm tra lỗi và chuẩn bị notebook Colab; mọi số liệu chạy live từ `results/`)
 
 ## 1 · Mask audit
 Chỉ quyết định cuối của dòng (`<tool_call>…</tool_call><|im_end|>`) được tính loss: 37/1194 token ở dòng mẫu, 3.1% token toàn bộ tập train (34,400/1,118,648). System prompt, câu hỏi người dùng và mọi tool result nằm trong phần context bị loại khỏi loss, vì tool result là lời của thế giới chứ không phải quyết định của model; train lên nó sẽ dạy model tự bịa observation (mode `everything` tính loss cả tool result, 100% token). Script kiểm tra prompt lúc inference là prefix của text lúc train, nên model học đúng trên cái nó sẽ thấy khi chạy thật.
